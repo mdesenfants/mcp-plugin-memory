@@ -1,0 +1,7 @@
+# Optional: point this plugin at your mcp-core Worker for automatic registration
+CORE_ROUTER_URL="https://mcp-core.your-subdomain.workers.dev"
+PLUGIN_REGISTER_TOKEN="same-secret-as-mcp-core"
+
+# Optional: URL of your deployed mcp-plugin-judge Worker for cross-encoder reranking,
+# auto_triage, and check_duplicates
+JUDGE_URL="https://mcp-plugin-judge.your-subdomain.workers.dev"
