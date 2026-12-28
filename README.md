@@ -6,12 +6,16 @@
 
 > **Vectorize Note:** Embeddings use `@cf/baai/bge-base-en-v1.5` (768 dimensions, cosine metric). If creating the index manually: `npx wrangler vectorize create mcp-memory-idx --dimensions=768 --metric=cosine`.
 
-## MCP Tools
+## Why It Exists (LLM Guardrail)
 
-- `memory_upsert` — Create or replace a note and sync its Vectorize embedding (optional `auto_triage` & `check_duplicates` via `JUDGE_URL`)
-- `memory_patch` — Incremental append/prepend/tag/touch/archive/delete with version history
-- `memory_search` — Semantic Vectorize search (with optional cross-encoder reranking), SQL keyword search, `get`, `list`, and `stale` audit
-- `memory_link` — Link/unlink notes and BFS-traverse their connected neighborhood
+Context-window amnesia causes duplicate notes and stale facts treated as current. This plugin pairs Vectorize retrieval with freshness tracking and graph links.
+
+## MCP Tools & Examples
+
+- `memory_upsert` — `{"title":"Filter Size","content":"20x25x1 MERV 11","check_duplicates":true}`
+- `memory_patch` — `{"id":"filter-size","append":"Replaced Dec 2026.","touch":true}`
+- `memory_search` — `{"mode":"stale","limit":10}`
+- `memory_link` — `{"mode":"graph","start_id":"filter-size","max_depth":2}`
 
 ## Endpoints
 
